@@ -1,0 +1,41 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Runtime state, local logs, and backups
+data/
+logs/
+*.log
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Local planning, browser traces, and temporary artifacts
+.planning/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.png
+*.jpg
+*.jpeg
+*.webp
+!apps/web-admin/logo.png
+
+# Third-party review copies and binary reference material
+upstream/
+archive/
+参考文件/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# AgentSpec local recovery artifacts
+.agentspec/backups/
+.agentspec/operation.lock

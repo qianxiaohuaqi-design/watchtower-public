@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watchtower Admin</title>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- SVG Symbols for Apple SF-style crisp iconography -->
+    <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-sidebar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></symbol>
+      <symbol id="icon-overview" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24"><rect width="18" height="14" x="2" y="5" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></symbol>
+      <symbol id="icon-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M9 2v2M20 15h2M20 9h2M9 20v2M15 20v2M2 9h2M2 15h2"/></symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="icon-backup" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="15" y2="3"/></symbol>
+      <symbol id="icon-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+    </svg>
+
+    <main class="shell">
+      <!-- macOS Style Titlebar -->
+      <header class="macTitlebar">
+        <div class="macLeftGroup">
+          <div class="appLogoWrap" title="Watchtower AI Workstation">
+            <img src="/logo.png" alt="Watchtower" class="appLogo" id="appLogo" onerror="this.style.display='none'; document.querySelector('#appLogoFallback').style.display='flex';" />
+            <div class="appLogoFallback" id="appLogoFallback" style="display:none;">
+              <svg class="macIcon"><use href="#icon-video"></use></svg>
+            </div>
+          </div>
+          <button id="sidebarToggleBtn" class="secondary" type="button" aria-label="折叠侧边栏" title="展开/折叠侧边栏 (Cmd/Ctrl + B)" style="min-height:34px; padding:0 8px;">
+            <svg class="macIcon"><use href="#icon-sidebar"></use></svg>
+          </button>
+          <div class="macBrand">
+            <span class="macBrandName">Watchtower</span>
+            <span class="macBrandBadge">v2.0</span>
+          </div>
+          <nav class="macBreadcrumb" aria-label="路径导航">
+            <span class="separator">/</span>
+            <span id="breadcrumbCategory" class="category">监控中枢</span>
+            <span class="separator">></span>
+            <span id="breadcrumbTitle" class="current">监控任务</span>
+          </nav>
+        </div>
+        <div class="actions">
+          <div class="statusPill" id="serviceStatusPill">
+            <span class="dot"></span>
+            <span id="summary">本机服务正常</span>
+          </div>
+          <button id="themeToggleBtn" class="secondary" type="button" aria-label="切换暗黑/浅色模式" title="切换暗黑/浅色模式" style="min-height:34px; padding:0 10px;">
+            <svg class="macIcon" id="themeIcon"><use href="#icon-moon"></use></svg>
+          </button>
+          <button id="refreshBtn" class="secondary" type="button" title="刷新状态与任务" style="min-height:34px;">
+            <svg class="macIcon"><use href="#icon-refresh"></use></svg>
+            <span>刷新</span>
+          </button>
+          <button id="runDueBtn" type="button" title="立即运行已到期的监控任务" style="min-height:34px;">
+            <svg class="macIcon"><use href="#icon-play"></use></svg>
+            <span>运行到期任务</span>
+          </button>
+          <button id="backupBtn" class="secondary" type="button" title="备份本地数据" style="min-height:34px;">
+            <svg class="macIcon"><use href="#icon-backup"></use></svg>
+            <span>备份</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="loginPanel" class="panel loginPanel" hidden>
+        <h2>登录控制台</h2>
+        <form id="loginForm" autocomplete="off">
+          <label>
+            访问令牌
+            <input name="token" type="password" autocomplete="current-password" placeholder="输入 WATCHTOWER_WEB_TOKEN" />
+          </label>
+          <button type="submit">登录</button>
+          <p id="loginStatus" class="status"></p>
+        </form>
+      </section>
+
+      <div id="appContent">
+        <div class="appFrame" id="appFrame">
+          <aside class="sidebar" id="appSidebar" aria-label="功能导航">
+            <!-- 域 1: 监控中枢 -->
+            <div class="sidebarGroup">
+              <div class="sidebarLabel">
+                <span>监控中枢</span>
+              </div>
+              <button class="navItem active" type="button" data-view-target="overview" title="监控任务总览">
+                <svg class="macIcon"><use href="#icon-overview"></use></svg>
+                <span>监控任务</span>
+                <strong id="navOverviewCount">0</strong>
+              </button>
+              <button class="navItem" type="button" data-view-target="task-form" title="创建新监控任务">
+                <svg class="macIcon"><use href="#icon-plus"></use></svg>
+                <span>新建监控</span>
+                <strong>+</strong>
+              </button>
+            </div>
+
+            <!-- 域 2: 知识工作台 -->
+            <div class="sidebarGroup">
+              <div class="sidebarLabel">
+                <span>知识工作台</span>
+              </div>
+              <button class="navItem" type="button" data-view-target="notes-studio" title="沉浸式视听与打点笔记">
+                <svg class="macIcon"><use href="#icon-video"></use></svg>
+                <span>沉浸视听笔记</span>
+                <strong id="navStudioBadge">新</strong>
+              </button>
+              <button class="navItem" type="button" data-view-target="notes-library" title="跨平台知识资产库">
+                <svg class="macIcon"><use href="#icon-book"></use></svg>
+                <span>知识资产库</span>
+                <strong id="navNotesCount">0</strong>
+              </button>
+              <button class="navItem" type="button" data-view-target="unprompted" title="即兴表达与思维敏捷度训练 (Unprompted)">
+                <svg class="macIcon"><use href="#icon-mic"></use></svg>
+                <span>即兴表达训练</span>
+                <strong id="navUnpromptedBadge">192题</strong>
+              </button>
+            </div>
+
+            <!-- 域 3: 智能与人设 -->
+            <div class="sidebarGroup">
+              <div class="sidebarLabel">
+                <span>智能与人设</span>
+              </div>
+              <button class="navItem" type="button" data-view-target="ai-review" title="AI 规则与审核任务">
+                <svg class="macIcon"><use href="#icon-sparkles"></use></svg>
+                <span>AI 审核</span>
+                <strong id="navAiReviewCount">0</strong>
+              </button>
+              <button class="navItem" type="button" data-view-target="model-config" title="模型 API 密钥与端点">
+                <svg class="macIcon"><use href="#icon-cpu"></use></svg>
+                <span>模型配置</span>
+                <strong id="navModelConfigCount">0</strong>
+              </button>
+              <button class="navItem" type="button" data-view-target="persona" title="角色卡与人设管理">
+                <svg class="macIcon"><use href="#icon-user"></use></svg>
+                <span>角色管理</span>
+                <strong id="navPersonaCount">0</strong>
+              </button>
+            </div>
+
+            <!-- 域 4: 系统管理 -->
+            <div class="sidebarGroup">
+              <div class="sidebarLabel">
+                <span>系统管理</span>
+              </div>
+              <button class="navItem" type="button" data-view-target="audit" title="操作与变更审计日志">
+                <svg class="macIcon"><use href="#icon-clock"></use></svg>
+                <span>审计日志</span>
+                <strong id="navAuditCount">0</strong>
+              </button>
+            </div>
+          </aside>
+
+          <div class="workspace">
+            <section class="panel viewPanel active" data-view="overview">
+              <div class="sectionHead">
+                <h2>监控任务</h2>
+                <span>服务状态、任务列表和最常用操作</span>
+              </div>
+              <div id="statusBanner" class="statusBanner">正在连接本机服务</div>
+              <div id="configBanner" class="configBanner" hidden></div>
+              <div class="sectionHead taskOverviewHead">
+                <h2>任务</h2>
+                <div class="sectionActions">
+                  <select id="taskProfileFilter" aria-label="筛选任务用途">
+                    <option value="all">全部任务</option>
+                    <option value="production">只看正式</option>
+                    <option value="test">只看测试</option>
+                  </select>
+                  <span id="taskCount"></span>
+                </div>
+              </div>
+              <div id="taskList" class="taskList"></div>
+            </section>
+
+            <form id="taskForm" class="panel viewPanel" data-view="task-form" autocomplete="off">
+              <div class="sectionHead">
+                <div>
+                  <h2 id="taskFormTitle">新建监控</h2>
+                  <span id="taskFormSubtitle">创建一个新的长期监控任务</span>
+                </div>
+                <button id="backToTaskBtn" class="secondary" type="button" hidden>返回监控任务</button>
+              </div>
+              <section class="formSection">
+                <h3>基础信息</h3>
+                <label>
+                  名称
+                  <input name="name" placeholder="例如 小红书监测" />
+                </label>
+                <label class="check">
+                  <input name="enabled" type="checkbox" checked />
+                  启用任务
+                </label>
+                <label>
+                  任务用途
+                  <select name="profile">
+                    <option value="production">正式任务</option>
+                    <option value="test">测试任务</option>
+                  </select>
+                  <span class="helpText">测试任务适合先试跑规则；确认稳定后可改为正式任务长期运行。</span>
+                </label>
+              </section>
+              <section class="formSection">
+                <h3>监控内容</h3>
+                <label>
+                  平台
+                  <select name="sourceType" id="sourceType"></select>
+                  <span id="sourceHelp" class="helpText"></span>
+                </label>
+                <div class="grid2">
+                  <label>
+                    检查间隔分钟
+                    <input name="intervalMinutes" type="number" min="1" value="5" />
+                  </label>
+                </div>
+                <input name="target" type="hidden" />
+                <select name="targetType" id="targetType" hidden></select>
+                <div class="monitorSectionHead">
+                  <div>
+                    <strong>监控项</strong>
+                    <span class="helpText">一个任务可以添加多个监控项；每项可以放多个目标。</span>
+                  </div>
+                  <button id="addMonitorBtn" class="secondary" type="button">添加监控项</button>
+                </div>
+                <div id="monitorList" class="monitorList"></div>
+                <span id="targetHelp" class="helpText"></span>
+              </section>
+              <section class="formSection">
+                <h3>通知格式</h3>
+                <label>
+                  单条结果怎么发送
+                  <select name="notificationDeliveryMode" id="notificationDeliveryMode">
+                    <option value="single">合并为 1 条微信消息</option>
+                    <option value="split_blocks">拆成多条微信消息</option>
+                  </select>
+                  <span class="helpText">这里决定一条监控结果发成一条消息，还是拆成作者、链接、提取码等多条消息。</span>
+                </label>
+                <div id="singleTemplateWrap">
+                  <label>
+                    单条结果的通知格式
+                    <textarea name="notificationTemplate" rows="6" placeholder="留空使用默认格式。例：&#10;{author}&#10;{url}&#10;{extractedCode}"></textarea>
+                  </label>
+                </div>
+                <div id="splitTemplateWrap" hidden>
+                  <div class="monitorSectionHead">
+                    <div>
+                      <strong>消息段</strong>
+                      <span class="helpText">每一段会单独发成一条微信文本消息。</span>
+                    </div>
+                    <button id="addNotificationPartBtn" class="secondary" type="button">添加消息段</button>
+                  </div>
+                  <div id="notificationPartList" class="monitorList notificationPartList"></div>
+                </div>
+                <span class="helpText">{title}=标题，{source}=平台，{author}=作者，{url}=链接，{reason}=命中原因，{publishedDate}=发布日期，{body}=正文，{firstImage}=第一张图片链接，{imageUrls}=全部图片链接，{extractedCode}=从正文里提取到的码。</span>
+              </section>
+              <section class="formSection">
+                <h3>通知方式</h3>
+                <div class="grid2">
+                  <label>
+                    通知方式
+                    <select name="notificationChannel">
+                      <option value="noop">仅记录，不通知</option>
+                      <option value="in_app">Web 站内信 / 通知中心 (推荐)</option>
+                      <option value="webhook">自定义 Webhook (飞书/企微/钉钉/HTTP)</option>
+                      <option value="bark">Bark 手机推送 (iOS)</option>
+                      <option value="weixin">微信提醒 (OpenClaw / 个人微信)</option>
+                    </select>
+                    <span id="notificationHelp" class="helpText"></span>
+                  </label>
+                  <label id="notificationTargetWrap" hidden>
+                    <span id="notificationTargetTitle">通知目标</span>
+                    <input name="notificationTarget" placeholder="留空表示不指定" />
+                  </label>
+                </div>
+                <label>
+                  多条结果什么时候发
+                  <select name="notificationBatchMode" id="notificationBatchMode">
+                    <option value="immediate">发现后立即发送</option>
+                    <option value="count">攒够指定条数再发送</option>
+                    <option value="time_window">从第一条起等待一段时间再发送</option>
+                  </select>
+                  <span class="helpText">这是“多个监控结果”的发送节奏；未到条件时内容会留在待通知队列。</span>
+                </label>
+                <div id="notificationBatchCountWrap" hidden>
+                  <label>
+                    攒够几条
+                    <input name="notificationBatchCount" type="number" min="1" max="100" value="3" />
+                  </label>
+                </div>
+                <div id="notificationBatchWindowWrap" hidden>
+                  <label>
+                    等待分钟
+                    <input name="notificationBatchWindowMinutes" type="number" min="1" max="1440" value="10" />
+                  </label>
+                </div>
+                <label>
+                  每小时最多通知
+                  <input name="maxNotificationsPerHour" type="number" min="0" max="100" value="0" />
+                  <span class="helpText">0 表示不限频；限频只影响当前任务，不会删除待通知内容。</span>
+                </label>
+                <label>
+                  发送失败后重试间隔分钟
+                  <input name="notificationRetryDelayMinutes" type="number" min="0" max="1440" value="0" />
+                  <span class="helpText">0 表示下次运行可立即重试；设置后失败通知会等到间隔结束再重试。</span>
+                </label>
+                <label>
+                  最多重试次数
+                  <input name="notificationMaxAttempts" type="number" min="0" max="100" value="3" />
+                  <span class="helpText">0 表示不限制；达到次数后会保留失败记录，不再自动重试。</span>
+                </label>
+                <label class="check">
+                  <input name="quietHoursEnabled" type="checkbox" />
+                  开启免打扰时间
+                </label>
+                <div class="grid2">
+                  <label>
+                    免打扰开始
+                    <input name="quietHoursStart" type="time" value="22:00" />
+                  </label>
+                  <label>
+                    免打扰结束
+                    <input name="quietHoursEnd" type="time" value="08:00" />
+                  </label>
+                </div>
+              </section>
+              <section class="formSection">
+                <h3>保存前预览</h3>
+                <div id="taskSavePreview" class="taskSavePreview"></div>
+              </section>
+              <div class="taskActions taskFormActionsRight">
+                <p id="formStatus" class="status"></p>
+                <button id="clearFormBtn" class="secondary" type="button">清空表单</button>
+                <button id="submitTaskBtn" type="submit">创建任务</button>
+              </div>
+            </form>
+
+            <section class="panel viewPanel" data-view="task-workspace">
+              <div class="sectionHead">
+                <div>
+                  <h2>任务工作区</h2>
+                  <span id="detailTitle">选择任务查看</span>
+                </div>
+                <div class="sectionActions">
+                  <button id="editSelectedTaskBtn" class="secondary" type="button">编辑当前任务</button>
+                  <button id="backOverviewBtn" class="secondary" type="button">返回监控任务</button>
+                </div>
+              </div>
+              <div class="taskTabs" role="tablist" aria-label="任务内容">
+                <button class="taskTab active" type="button" data-task-tab="detail">详情</button>
+                <button class="taskTab" type="button" data-task-tab="outbox">待通知 <span id="taskTabOutboxCount">0</span></button>
+                <button class="taskTab" type="button" data-task-tab="runs">运行历史</button>
+                <button class="taskTab" type="button" data-task-tab="sent-history">已发送</button>
+              </div>
+              <div class="taskTabPanel active" data-task-tab-panel="detail">
+                <div id="detailBody" class="detailBody"></div>
+              </div>
+              <div class="taskTabPanel" data-task-tab-panel="outbox">
+                <div id="notificationPreview" class="notificationPreview" hidden></div>
+                <div id="outboxList" class="outboxList"></div>
+              </div>
+              <div class="taskTabPanel" data-task-tab-panel="runs">
+                <div id="runList" class="runList"></div>
+              </div>
+              <div class="taskTabPanel" data-task-tab-panel="sent-history">
+                <div id="notificationHistoryList" class="runList"></div>
+              </div>
+            </section>
+
+            <section class="panel viewPanel" data-view="audit">
+              <div class="sectionHead">
+                <h2>最近操作</h2>
+                <span id="auditTitle">最近 30 条</span>
+              </div>
+              <div class="auditToolbar">
+                <input id="auditSearchInput" type="search" placeholder="筛选操作、目标或详情" />
+                <select id="auditActionFilter" aria-label="筛选操作类型">
+                  <option value="all">全部操作</option>
+                </select>
+                <select id="auditResultFilter" aria-label="筛选操作结果">
+                  <option value="all">全部结果</option>
+                  <option value="ok">只看成功</option>
+                  <option value="failed">只看失败</option>
+                </select>
+              </div>
+              <div id="auditList" class="auditList"></div>
+              <div id="auditPager" class="auditPager"></div>
+            </section>
+
+            <section class="panel viewPanel" data-view="ai-review">
+              <div class="sectionHead">
+                <div>
+                  <h2>AI 审核</h2>
+                  <span id="aiReviewTitle">集中管理需要 AI 判断的任务</span>
+                </div>
+                <div class="sectionActions">
+                  <button id="addAiReviewTaskBtn" type="button">添加 AI 审核任务</button>
+                  <button id="reviewPanelBtn" class="secondary" type="button">运行全部审核一次</button>
+                </div>
+              </div>
+              <div id="aiReviewSummary" class="modelConfigSummary"></div>
+              <div id="aiReviewPanel" class="aiReviewPanel"></div>
+            </section>
+
+            <div id="aiReviewTaskModal" class="modalOverlay" hidden>
+              <section class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="aiReviewDialogTitle">
+                <div class="modalHead">
+                  <div>
+                    <h2 id="aiReviewDialogTitle">添加 AI 审核任务</h2>
+                    <span>一个 AI 审核任务可以绑定多个监控任务，并使用一套审核提示词。</span>
+                  </div>
+                  <button id="closeAiReviewTaskModalBtn" class="iconButton" type="button" aria-label="关闭">×</button>
+                </div>
+              <form id="aiReviewTaskForm" class="modalForm" autocomplete="off">
+                <section class="formBlock">
+                  <h3>基础信息</h3>
+                <div class="grid2">
+                  <label>
+                    审核任务名称
+                    <input name="name" placeholder="例如 小红书柔造码审核" />
+                  </label>
+                </div>
+                </section>
+                <section class="formBlock">
+                  <h3>审核范围</h3>
+                  <label>
+                    要审核哪些监控任务
+                    <details id="aiReviewTaskDropdown" class="multiSelectDropdown">
+                      <summary id="aiReviewTaskDropdownSummary">选择监控任务</summary>
+                      <div id="aiReviewTaskChoices" class="multiSelectMenu"></div>
+                    </details>
+                  </label>
+                  <div id="aiReviewSelectedTasks" class="selectedPills"></div>
+                </section>
+                <section class="formBlock">
+                  <h3>大模型设置</h3>
+                  <label>
+                    模型来源
+                    <select name="provider" id="aiReviewProvider">
+                      <option value="openclaw_default">使用当前 OpenClaw 默认模型</option>
+                      <option value="custom_api">使用模型配置里的 API</option>
+                    </select>
+                  </label>
+                  <div class="grid2">
+                    <label id="aiReviewModelConfigWrap" hidden>
+                      API 配置
+                      <select name="modelConfigId" id="aiReviewModelConfig"></select>
+                    </label>
+                    <label id="aiReviewModelWrap" hidden>
+                      使用模型
+                      <select name="model" id="aiReviewModel"></select>
+                    </label>
+                  </div>
+                  <span id="aiReviewModelHelp" class="helpText"></span>
+                </section>
+                <section class="formBlock">
+                  <h3>审核策略</h3>
+                <div class="grid2">
+                  <label>
+                    审核模式
+                    <select name="mode">
+                      <option value="balanced">平衡</option>
+                      <option value="strict">严格</option>
+                      <option value="loose">宽松</option>
+                    </select>
+                  </label>
+                  <label>
+                    审核间隔分钟
+                    <input name="intervalMinutes" type="number" min="1" value="5" />
+                  </label>
+                </div>
+                <div class="grid2">
+                  <label>
+                    每轮最多审核
+                    <input name="maxItemsPerRun" type="number" min="0" max="100" value="10" />
+                  </label>
+                  <label>
+                    每日最多审核
+                    <input name="maxItemsPerDay" type="number" min="0" max="1000" value="50" />
+                  </label>
+                  <label>
+                    每月最多审核
+                    <input name="maxItemsPerMonth" type="number" min="0" max="20000" value="1000" />
+                  </label>
+                </div>
+                </section>
+                <section class="formBlock">
+                  <h3>审核说明</h3>
+                <label>
+                  提示词模板
+                  <textarea name="instructions" rows="8"></textarea>
+                </label>
+                </section>
+                <input name="id" type="hidden" />
+                <div class="modalActions">
+                  <p id="aiReviewTaskStatus" class="status"></p>
+                  <div class="sectionActions">
+                    <button type="submit">保存 AI 审核任务</button>
+                  </div>
+                </div>
+              </form>
+              </section>
+            </div>
+
+            <section class="panel viewPanel" data-view="model-config">
+              <div class="sectionHead">
+                <div>
+                  <h2>API 模型管理</h2>
+                  <span id="modelConfigTitle">管理 AI 审核可选择的服务商、接口地址和启用模型</span>
+                </div>
+                <button id="addModelConfigBtn" type="button">添加 API 配置</button>
+              </div>
+              <div id="modelConfigSummary" class="modelConfigSummary"></div>
+              <div id="modelConfigList" class="modelConfigList"></div>
+            </section>
+
+            <div id="modelConfigModal" class="modalOverlay" hidden>
+              <section class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modelConfigDialogTitle">
+                <div class="modalHead">
+                  <div>
+                    <h2 id="modelConfigDialogTitle">添加 API 配置</h2>
+                    <span>API Key 可用于拉取模型，但不会保存到 Watchtower 数据文件。</span>
+                  </div>
+                  <button id="closeModelConfigModalBtn" class="iconButton" type="button" aria-label="关闭">×</button>
+                </div>
+                <form id="modelConfigForm" class="modalForm" autocomplete="off">
+                  <label>
+                    配置名称
+                    <input name="configName" autocomplete="off" placeholder="例如 DeepSeek 主账号" />
+                  </label>
+                  <label>
+                    服务提供商
+                    <select name="configProvider">
+                      <option value="deepseek">DeepSeek API</option>
+                      <option value="openai">OpenAI API</option>
+                      <option value="ollama">本地 Ollama</option>
+                      <option value="lm_studio">LM Studio</option>
+                      <option value="moonshot">Moonshot</option>
+                      <option value="zai">智谱 GLM</option>
+                      <option value="volcengine">火山方舟</option>
+                      <option value="cerebras">Cerebras</option>
+                      <option value="openai_compatible">OpenAI 兼容接口</option>
+                      <option value="custom">自定义 OpenAI 兼容 / 中转站</option>
+                    </select>
+                    <span id="modelProviderHelp" class="helpText"></span>
+                  </label>
+                  <label>
+                    Base URL / 请求地址
+                    <input name="configBaseUrl" autocomplete="off" placeholder="官方 API 可留空；中转站填写它提供的地址" />
+                  </label>
+                  <label>
+                    API Key / 环境变量
+                    <input name="configApiKeyEnv" type="password" autocomplete="new-password" placeholder="建议填写环境变量名，例如 WATCHTOWER_DEEPSEEK_API_KEY" />
+                    <span class="helpText">保存时只会保存环境变量名；如果这里填的是 sk- 开头等真实 Key，只用于拉取模型，不会保存。</span>
+                  </label>
+                  <div class="modelFetchBox">
+                    <div class="modelRowsHead">
+                      <div>
+                        <strong>可启用模型</strong>
+                        <p id="modelFetchSummary" class="muted">每行启用一个模型。可以手动输入，也可以拉取后从下拉框选择。</p>
+                      </div>
+                      <div class="modelInlineActions">
+                        <button id="fetchModelListBtn" class="warning" type="button">拉取模型</button>
+                        <button id="addModelRowBtn" class="secondary" type="button">添加模型</button>
+                      </div>
+                    </div>
+                    <div id="modelRowList" class="modelRowList"></div>
+                  </div>
+                  <div class="modelTestBox">
+                    <div>
+                      <strong>测试当前配置</strong>
+                      <p class="muted">保存前也可以测试。会用当前 API Key 和每行模型发起一次最小调用，不保存真实 Key。</p>
+                    </div>
+                    <button id="testModelConfigBtn" class="secondary" type="button">测试模型</button>
+                    <div id="modelConfigTestStatus" class="modelTestStatus">尚未测试。</div>
+                  </div>
+                  <input name="configId" type="hidden" />
+                  <div class="modalActions">
+                    <p id="modelConfigStatus" class="status"></p>
+                    <div class="sectionActions">
+                      <button id="cancelModelConfigBtn" class="secondary" type="button">取消</button>
+                      <button type="submit">保存</button>
+                    </div>
+                  </div>
+                </form>
+              </section>
+            </div>
+
+      <section class="panel personaPanel viewPanel" data-view="persona">
+        <div class="sectionHead">
+          <div>
+            <h2>角色管理</h2>
+            <span id="personaSummary">加载中</span>
+          </div>
+        </div>
+        <div class="personaAgentBox">
+          <label>
+            当前目标 Agent
+            <select id="personaAgentSelect"></select>
+          </label>
+          <div id="personaAgentBanner" class="statusBanner">正在读取本机 OpenClaw Agent</div>
+        </div>
+        <section class="formBlock">
+          <div class="taskTitle">
+            <div>
+              <h3>当前 Agent 文档</h3>
+              <span class="muted">这里编辑当前代理实际使用的 SOUL.md、AGENTS.md 和 USER.md。角色卡库只负责替换 SOUL.md。</span>
+            </div>
+            <button id="editAgentPersonaBtn" class="secondary" type="button">编辑</button>
+          </div>
+        </section>
+        <section class="formBlock personaAiBox">
+          <div class="taskTitle">
+            <div>
+              <h3>AI 翻译</h3>
+                <span class="muted">启用后，人设弹窗里的“AI 翻译”会使用这里选择的模型。角色卡默认只导入 SOUL.md。</span>
+            </div>
+            <label class="inlineCheck">
+              <input id="personaAiEnabled" type="checkbox" />
+              启用
+            </label>
+          </div>
+          <div id="personaAiSettings" class="personaAiSettings" hidden>
+            <label>
+              AI 来源
+              <select id="personaAiProvider">
+                <option value="model_config">使用模型配置里的 API</option>
+                <option value="openclaw" disabled>使用本地龙虾 / OpenClaw（待接入）</option>
+              </select>
+            </label>
+            <label>
+              API 配置
+              <select id="personaAiModelConfig"></select>
+            </label>
+            <label>
+              使用模型
+              <select id="personaAiModel"></select>
+            </label>
+            <p id="personaAiStatus" class="status"></p>
+          </div>
+        </section>
+        <section class="formBlock personaLibraryBox">
+          <div class="taskTitle personaLibraryHead">
+            <div>
+              <h3>角色卡库</h3>
+              <span class="muted">这里保存和管理可复用角色卡；每张角色卡只保存 SOUL.md。</span>
+            </div>
+            <div class="personaLibraryTools">
+              <input id="personaSearchInput" type="search" placeholder="搜索角色卡" autocomplete="off" />
+              <button id="addPersonaBtn" type="button">添加角色卡</button>
+            </div>
+          </div>
+          <div id="personaList" class="personaList"></div>
+          <div id="personaExport" class="notificationPreview" hidden></div>
+        </section>
+      </section>
+
+      <!-- 知识资产库视图 -->
+      <section class="panel viewPanel" data-view="notes-library">
+        <div class="sectionHead">
+          <div>
+            <h2>跨平台知识资产库</h2>
+            <span id="notesLibrarySubtitle">沉淀视听打点笔记、长文精读心得与跨平台结构化知识</span>
+          </div>
+          <div class="sectionActions">
+            <button id="openUnpromptedFromLibraryBtn" class="secondary" type="button" title="开启思维抽题与即兴表达演练">
+              <svg class="macIcon"><use href="#icon-mic"></use></svg>
+              <span>即兴抽题演练</span>
+            </button>
+            <button id="newNoteBtn" type="button">
+              <svg class="macIcon"><use href="#icon-plus"></use></svg>
+              <span>新建视听 / 笔记</span>
+            </button>
+          </div>
+        </div>
+        <div class="notesToolbar">
+          <div class="toolbarGroup">
+            <input id="notesSearchInput" type="search" placeholder="搜索标题、作者、标签或笔记内容..." autocomplete="off" />
+            <select id="notesPlatformFilter" aria-label="筛选媒体平台">
+              <option value="all">全部平台</option>
+              <option value="bilibili">B站 (Bilibili)</option>
+              <option value="youtube">YouTube</option>
+              <option value="article">长文 / 网页</option>
+              <option value="other">其他媒体</option>
+            </select>
+          </div>
+          <div class="toolbarMeta">
+            <span id="notesCountBadge" class="notesCountBadge">共 0 篇笔记</span>
+          </div>
+        </div>
+        <div id="notesGrid" class="notesGrid"></div>
+        <div id="notesEmptyState" class="emptyState" hidden>
+          <div class="emptyIcon">
+            <svg class="macIcon lg"><use href="#icon-book"></use></svg>
+          </div>
+          <h3>暂无视听打点笔记</h3>
+          <p>点击上方“新建视听 / 笔记”，粘贴 B站、YouTube 视频或微信公众号/博客长文链接，即可开启分屏伴读与时间戳打点！</p>
+          <button id="emptyNewNoteBtn" class="primary" type="button">立即新建第一篇笔记</button>
+        </div>
+      </section>
+
+      <!-- 沉浸式视听打点笔记分屏工作台 -->
+      <section class="panel viewPanel studioPanel" data-view="notes-studio">
+        <div class="studioHead">
+          <div class="studioHeadLeft">
+            <button id="studioBackBtn" class="secondary" type="button" title="返回知识资产库">
+              <span>‹ 返回列表</span>
+            </button>
+            <div class="studioMeta">
+              <div class="studioMetaRow">
+                <span id="studioPlatformTag" class="tagBadge">Bilibili</span>
+                <h2 id="studioTitle" class="studioTitle">请选择或新建视听笔记</h2>
+              </div>
+              <div class="studioSubMeta">
+                <span id="studioAuthor" class="muted">作者：-</span>
+                <span class="metaDivider">·</span>
+                <a id="studioOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="studioUrlLink" title="新标签页打开原始网页">
+                  <span>原始链接</span>
+                  <svg class="macIcon xs"><use href="#icon-external"></use></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="studioHeadActions">
+            <span id="studioSaveIndicator" class="saveIndicator">已自动保存</span>
+            <button id="studioCaptureAnchorBtn" class="primary" type="button" title="捕获当前播放时间戳并打点 (快捷键 Ctrl+J)">
+              <svg class="macIcon"><use href="#icon-plus"></use></svg>
+              <span>打点笔记 (Ctrl+J)</span>
+            </button>
+            <button id="studioAiAssistBtn" class="secondary" type="button" title="AI 智能伴读：提炼要点、生成章节导读">
+              <svg class="macIcon"><use href="#icon-sparkles"></use></svg>
+              <span>AI 伴读速览</span>
+            </button>
+            <button id="studioExportMdBtn" class="secondary" type="button" title="导出为标准 Obsidian / Markdown 笔记">
+              <svg class="macIcon"><use href="#icon-download"></use></svg>
+              <span>导出 Markdown</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="studioWorkspace" id="studioWorkspace">
+          <!-- 左分屏：多媒体视听 / 文章阅读 -->
+          <div class="studioMediaPane" id="studioMediaPane">
+            <div class="mediaPlayerWrapper" id="mediaPlayerWrapper">
+              <iframe id="studioIframe" class="studioIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+              <video id="studioVideoPlayer" class="studioVideoPlayer" controls hidden></video>
+              <div id="studioReaderContainer" class="studioReaderContainer" hidden>
+                <div class="readerHeader">
+                  <span class="readerBadge">长文伴读模式</span>
+                  <h3 id="readerTitle">正文预览</h3>
+                </div>
+                <div id="studioReaderBody" class="readerBody"></div>
+              </div>
+              <div id="studioMediaPlaceholder" class="mediaPlaceholder">
+                <svg class="macIcon xl"><use href="#icon-video"></use></svg>
+                <p>暂无正在播放的媒体内容</p>
+                <span class="muted">请在知识库中选择一篇视听笔记，或点击新建</span>
+              </div>
+            </div>
+
+            <!-- 视听控制条与精准时间寻道工具 -->
+            <div class="mediaToolbar">
+              <div class="mediaTimeGroup">
+                <span id="studioCurrentTimeBadge" class="timeBadge">00:00</span>
+                <span class="timeDivider">/</span>
+                <span id="studioDurationBadge" class="timeDuration">--:--</span>
+              </div>
+              <div class="mediaSeekControls">
+                <button id="studioRewind10Btn" class="secondary compactButton" type="button" title="快退 10 秒">-10s</button>
+                <button id="studioForward10Btn" class="secondary compactButton" type="button" title="快进 10 秒">+10s</button>
+              </div>
+              <div class="mediaManualSeek">
+                <input id="studioManualSeekInput" type="text" placeholder="跳转如 03:25 或 180" title="输入时间后按回车寻道" />
+                <button id="studioManualSeekBtn" class="secondary compactButton" type="button">寻道</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 可拖拽分割条 -->
+          <div class="studioSplitDivider" id="studioSplitDivider" title="左右拖动调整分屏比例">
+            <div class="splitHandle"></div>
+          </div>
+
+          <!-- 右分屏：时间戳打点时间轴与全篇笔记 -->
+          <div class="studioNotesPane" id="studioNotesPane">
+            <!-- AI 伴读速览模块（可折叠） -->
+            <details id="studioAiDetails" class="studioAiCard" hidden>
+              <summary class="aiCardSummary">
+                <div class="aiTitle">
+                  <svg class="macIcon"><use href="#icon-sparkles"></use></svg>
+                  <strong>AI 智能伴读与导读速览</strong>
+                </div>
+                <span class="aiBadge">章节提炼</span>
+              </summary>
+              <div id="studioAiContent" class="aiCardBody">
+                <div class="aiLoading" id="studioAiLoading" hidden>
+                  <span class="dot"></span> 正在深度解析视听内容并生成精读大纲...
+                </div>
+                <div id="studioAiResult" class="aiResult"></div>
+              </div>
+            </details>
+
+            <!-- 快速打点录入卡片 -->
+            <div class="anchorInputCard" id="anchorInputCard">
+              <div class="anchorInputHead">
+                <span class="anchorTimePill" id="inputAnchorTimePill">当前打点：00:00</span>
+                <span class="muted">捕获当前视频进度打点并记录灵感</span>
+              </div>
+              <div class="anchorInputFields">
+                <input id="newAnchorTitle" placeholder="时间戳主题 (如: 架构解耦原理、高光时刻、核心结论)" />
+                <textarea id="newAnchorNote" rows="2" placeholder="记录心得、代码片段或要点笔记... (支持 Markdown)"></textarea>
+              </div>
+              <div class="anchorInputActions">
+                <button id="cancelAnchorInputBtn" class="secondary compactButton" type="button">重置</button>
+                <button id="saveAnchorInputBtn" class="primary compactButton" type="button">保存打点</button>
+              </div>
+            </div>
+
+            <!-- 打点时间轴 -->
+            <div class="timelineSection">
+              <div class="timelineHead">
+                <h3>打点时间轴</h3>
+                <span id="timelineCountBadge" class="countPill">0 条打点</span>
+              </div>
+              <div id="anchorsTimelineList" class="anchorsTimelineList">
+                <div class="timelineEmpty" id="timelineEmpty">
+                  <span>暂无时间戳打点。在播放时点击顶部“打点笔记 (Ctrl+J)”快速标记关键帧！</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 全文总述与结构笔记 -->
+            <div class="globalNotesSection">
+              <div class="notesSectionHead">
+                <h3>全篇随堂笔记与思考沉淀</h3>
+                <span class="muted">自动保存为 Markdown</span>
+              </div>
+              <textarea id="studioGlobalNotes" rows="8" placeholder="在此撰写对本视听内容或长文的系统性总结、思维导图要点或延伸阅读计划..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 即兴表达与短时演讲练习工作台 (Unprompted) -->
+      <section class="panel viewPanel unpromptedPanel" data-view="unprompted">
+        <iframe
+          id="unpromptedIframe"
+          src="/unprompted/index.html"
+          title="即兴表达与思维敏捷度训练"
+          class="unpromptedIframe"
+          loading="lazy"
+        ></iframe>
+      </section>
+
+      <div id="personaModal" class="modalOverlay" hidden>
+        <section class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="personaDialogTitle">
+          <div class="modalHead">
+            <div>
+              <h2 id="personaDialogTitle">添加角色卡</h2>
+              <span>保存一张可复用角色卡；应用到 Agent 时只覆盖 SOUL.md。</span>
+            </div>
+            <button id="closePersonaModalBtn" class="iconButton" type="button" aria-label="关闭">×</button>
+          </div>
+          <form id="personaForm" class="modalForm" autocomplete="off">
+            <section class="formBlock">
+              <h3>基础信息</h3>
+              <label>
+                人设名称
+                <input name="name" placeholder="例如 微信温和版" />
+              </label>
+              <label>
+                备注
+                <input name="description" placeholder="例如 日常陪聊 + Watchtower 管理" />
+              </label>
+            </section>
+            <section class="formBlock">
+              <h3>角色卡导入</h3>
+              <div class="filePicker">
+                <label class="filePickerButton">
+                  选择角色卡
+                  <input name="cardFile" type="file" accept=".json,.png,application/json,image/png" />
+                </label>
+                <div class="filePickerMeta">
+                  <strong id="cardFileName">未选择文件</strong>
+                  <span>支持 Character Card / SillyTavern 的 JSON 或 PNG，导入后只放入 SOUL.md。</span>
+                </div>
+              </div>
+              <label>
+                或粘贴 JSON
+                <textarea name="cardJson" rows="4" placeholder="也可以直接粘贴 Character Card / SillyTavern JSON。"></textarea>
+              </label>
+              <div class="sectionActions">
+                <button id="importCardIntoPersonaBtn" class="secondary" type="button">导入到 SOUL.md</button>
+              </div>
+              <p id="characterCardStatus" class="status"></p>
+            </section>
+            <section class="formBlock">
+              <h3>SOUL.md</h3>
+              <div class="compactControls">
+                <label>
+                  翻译目标语言
+                  <input name="translateTargetLanguage" placeholder="例如 中文、日文、英文" value="中文" />
+                </label>
+                <label>
+                  快捷选择
+                  <select name="translateLanguagePreset">
+                    <option value="">自定义</option>
+                    <option value="中文">中文</option>
+                    <option value="英文">英文</option>
+                    <option value="日文">日文</option>
+                    <option value="韩文">韩文</option>
+                    <option value="法文">法文</option>
+                    <option value="德文">德文</option>
+                    <option value="西班牙文">西班牙文</option>
+                    <option value="俄文">俄文</option>
+                  </select>
+                </label>
+                <button id="translatePersonaBtn" class="secondary compactButton" type="button">AI 翻译</button>
+              </div>
+              <p id="translationEstimate" class="helpText translationEstimate">当前约 1 段，预计 20 到 50 秒。</p>
+              <details class="translationSettings">
+                <summary>翻译设置</summary>
+                <div class="translationSettingsGrid">
+                  <label>
+                    单段字符
+                    <input name="translateChunkChars" type="number" min="600" max="6000" step="100" value="1800" />
+                    <span class="helpText">越小越稳、越慢；越大越快，但长卡更容易漏译或截断。</span>
+                  </label>
+                  <label>
+                    单段超时秒数
+                    <input name="translateTimeoutSeconds" type="number" min="30" max="180" step="10" value="60" />
+                    <span class="helpText">网络慢或模型慢时调高；一直卡住时不要无限等。</span>
+                  </label>
+                  <label>
+                    输出预算 tokens
+                    <input name="translateMaxTokens" type="number" min="1000" max="16000" step="500" value="8000" />
+                    <span class="helpText">译文很长或模型爱思考时调高；太高可能更慢、费用更多。</span>
+                  </label>
+                  <label class="check translationRetryCheck">
+                    <input name="translateRetryOnLength" type="checkbox" checked />
+                    截断时自动拆半重试
+                  </label>
+                </div>
+                <p class="helpText">如果失败里出现 finish_reason=length，优先降低“单段字符”或开启自动重试；如果是超时，优先调高“单段超时秒数”；如果只翻译了一半，优先降低单段字符并提高输出预算。</p>
+              </details>
+              <div id="translationProgress" class="progressBox" hidden>
+                <div class="progressBar"><span id="translationProgressBar"></span></div>
+                <div id="translationProgressText" class="progressText">准备翻译</div>
+              </div>
+              <p id="translationStatus" class="status"></p>
+              <label>
+                SOUL.md 内容
+                <textarea name="soul" rows="8" placeholder="写这个 Agent 的人设、说话方式和边界。"></textarea>
+              </label>
+            </section>
+            <input name="id" type="hidden" />
+            <div class="modalActions">
+              <p id="personaStatus" class="status"></p>
+              <div class="sectionActions">
+                <button type="submit">保存角色卡</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div id="agentPersonaModal" class="modalOverlay" hidden>
+        <section class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="agentPersonaDialogTitle">
+          <div class="modalHead">
+            <div>
+              <h2 id="agentPersonaDialogTitle">编辑当前 Agent</h2>
+              <span id="agentPersonaDialogSubtitle">直接编辑当前 Agent 的 SOUL.md、AGENTS.md 和 USER.md；角色卡替换默认只改 SOUL.md。</span>
+            </div>
+            <button id="closeAgentPersonaModalBtn" class="iconButton" type="button" aria-label="关闭">×</button>
+          </div>
+          <form id="agentPersonaForm" class="modalForm" autocomplete="off">
+            <section class="formBlock">
+              <h3>当前 Agent 文件</h3>
+              <div class="agentPersonaTips">
+                <div>
+                  <strong>建议加入优先级提示词</strong>
+                  <p>用于避免角色卡人格和工具规则、用户偏好互相覆盖；添加后仍可在下方继续编辑。</p>
+                </div>
+                <div class="sectionActions">
+                  <button id="appendAgentsPriorityPromptBtn" class="secondary" type="button">AGENTS.md</button>
+                  <button id="appendUserPriorityPromptBtn" class="secondary" type="button">USER.md</button>
+                </div>
+              </div>
+              <details class="previewBlock">
+                <summary>建议提示词模板</summary>
+                <label>
+                  AGENTS.md 模板
+                  <textarea id="agentsPriorityTemplate" rows="6"></textarea>
+                </label>
+                <label>
+                  USER.md 模板
+                  <textarea id="userPriorityTemplate" rows="6"></textarea>
+                </label>
+                <div class="sectionActions">
+                  <button id="resetPriorityTemplatesBtn" class="secondary" type="button">恢复默认</button>
+                </div>
+              </details>
+              <label>
+                SOUL.md 内容
+                <textarea name="soul" rows="8"></textarea>
+              </label>
+              <label>
+                AGENTS.md 内容
+                <textarea name="agents" rows="6"></textarea>
+              </label>
+              <label>
+                USER.md 内容
+                <textarea name="user" rows="6"></textarea>
+              </label>
+            </section>
+            <div class="modalActions">
+              <p id="agentPersonaStatus" class="status"></p>
+              <div class="sectionActions">
+                <button id="saveAgentPersonaBtn" type="submit">保存当前内容</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+      <div id="textEditorModal" class="modalOverlay textEditorOverlay" hidden>
+        <section class="modalPanel textEditorPanel" role="dialog" aria-modal="true" aria-labelledby="textEditorTitle">
+          <div class="modalHead">
+            <div>
+              <h2 id="textEditorTitle">放大编辑</h2>
+              <span id="textEditorSubtitle">在这里编辑完整文本，保存后会同步回原文本框。</span>
+            </div>
+            <button id="closeTextEditorModalBtn" class="iconButton" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="textEditorBody">
+            <textarea id="textEditorTextarea" rows="20"></textarea>
+          </div>
+          <div class="modalActions textEditorActions">
+            <p id="textEditorStatus" class="status">编辑会实时同步回原文本框。</p>
+          </div>
+        </section>
+      </div>
+
+      <div id="auditDetailModal" class="modalOverlay" hidden>
+        <section class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="auditDetailTitle">
+          <div class="modalHead">
+            <div>
+              <h2 id="auditDetailTitle">操作详情</h2>
+              <span id="auditDetailSubtitle">查看该操作的详细记录与数据快照</span>
+            </div>
+            <button id="closeAuditDetailModalBtn" class="iconButton" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="modalBody">
+            <div id="auditDetailContent" class="auditDetailContent"></div>
+          </div>
+          <div class="modalActions">
+            <p id="auditDetailStatus" class="status"></p>
+            <div class="sectionActions">
+              <button id="rollbackAuditBtn" class="warning" type="button" hidden>撤销 / 回退此操作</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 新建视听/阅读笔记模态框 -->
+      <div id="createNoteModal" class="modalOverlay" hidden>
+        <section class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="createNoteDialogTitle">
+          <div class="modalHead">
+            <div>
+              <h2 id="createNoteDialogTitle">新建视听 / 阅读笔记</h2>
+              <span>粘贴视频或文章链接，系统自动识别平台并建立伴读工作台。</span>
+            </div>
+            <button id="closeCreateNoteModalBtn" class="iconButton" type="button" aria-label="关闭">×</button>
+          </div>
+          <form id="createNoteForm" class="modalForm" autocomplete="off">
+            <section class="formBlock">
+              <h3>媒体来源</h3>
+              <label>
+                媒体链接 / 网页 URL <strong style="color:var(--red)">*</strong>
+                <input name="url" id="createNoteUrl" required placeholder="例如 https://www.bilibili.com/video/BV1xx411c7mD 或 YouTube、公众号长文链接" />
+              </label>
+              <div class="grid2">
+                <label>
+                  平台识别
+                  <select name="platform" id="createNotePlatform">
+                    <option value="auto">自动识别 (Auto)</option>
+                    <option value="bilibili">B站 (Bilibili)</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="article">长文 / 网页</option>
+                    <option value="other">其他媒体</option>
+                  </select>
+                </label>
+                <label>
+                  作者 / UP主
+                  <input name="author" id="createNoteAuthor" placeholder="可选，例如 老师好我叫何同学" />
+                </label>
+              </div>
+            </section>
+            <section class="formBlock">
+              <h3>笔记信息</h3>
+              <label>
+                笔记标题
+                <input name="title" id="createNoteTitle" placeholder="可选，留空将默认提取或使用链接" />
+              </label>
+              <label>
+                标签 (用逗号分隔)
+                <input name="tags" id="createNoteTags" placeholder="例如 AI, 架构设计, 前端" />
+              </label>
+              <label>
+                初始简述 / 关注原因
+                <textarea name="summary" id="createNoteSummary" rows="3" placeholder="可选，记录为什么关注此内容或预期的收获"></textarea>
+              </label>
+            </section>
+            <div class="modalActions">
+              <p id="createNoteStatus" class="status"></p>
+              <div class="sectionActions">
+                <button id="cancelCreateNoteBtn" class="secondary" type="button">取消</button>
+                <button type="submit">建立笔记并进入工作台</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="/app.js?v=7" type="module"></script>
+    <script>
+      (() => {
+        if (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') return;
+        let isDevConnected = false;
+        try {
+          const es = new EventSource('/api/dev/live-reload');
+          es.onopen = () => { isDevConnected = true; };
+          es.onmessage = (e) => {
+            if (e.data === 'reload') {
+              console.log('[Dev LiveReload] 检测到前端变动，自动刷新页面...');
+              location.reload();
+            }
+          };
+          es.onerror = () => {
+            if (isDevConnected) {
+              isDevConnected = false;
+              setTimeout(() => location.reload(), 1200);
+            }
+          };
+        } catch {}
+      })();
+    </script>
+  </body>
+</html>

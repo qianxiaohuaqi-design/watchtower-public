@@ -1,0 +1,29 @@
+{
+  "name": "@watchtower-mcp/agent-reach-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "smoke:xhs": "npm run build && node dist/src/smoke-opencli-xhs.js",
+    "dev:xhs:run": "npm run build && node dist/src/run-opencli-xhs.js",
+    "dev:xhs:watch": "npm run build && node dist/src/watch-opencli-xhs.js",
+    "dev:xhs:outbox": "npm run build && node dist/src/show-opencli-xhs-outbox.js",
+    "dev:xhs:notify-test": "npm run build && node dist/src/test-opencli-xhs-weixin.js",
+    "dev:xhs:flush-weixin": "npm run build && node dist/src/flush-opencli-xhs-weixin.js",
+    "dev:bili:run": "npm run build && node dist/src/run-bilibili.js",
+    "dev:rss:run": "npm run build && node dist/src/run-rss.js",
+    "dev:web:run": "npm run build && node dist/src/run-web.js",
+    "dev:v2ex:run": "npm run build && node dist/src/run-v2ex.js",
+    "dev:github:run": "npm run build && node dist/src/run-github.js",
+    "dev:youtube:run": "npm run build && node dist/src/run-youtube.js",
+    "dev:marketplace:run": "npm run build && node dist/src/run-marketplace.js"
+  },
+  "dependencies": {
+    "@watchtower-mcp/core": "0.1.0",
+    "@watchtower-mcp/notifications": "0.1.0"
+  }
+}

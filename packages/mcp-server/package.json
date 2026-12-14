@@ -1,0 +1,29 @@
+{
+  "name": "@watchtower-mcp/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "bin": {
+    "watchtower-mcp": "./dist/src/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "serve": "npm run build && node dist/src/server.js",
+    "service": "npm run build && node dist/src/service-server.js",
+    "web": "npm run build && node dist/src/web-server.js",
+    "backup": "npm run build && node dist/src/backup-server.js",
+    "migrate:sqlite": "npm run build && node dist/src/migrate-sqlite.js",
+    "worker": "npm run build && node dist/src/worker-server.js",
+    "worker:once": "npm run build && node dist/src/worker-server.js --once",
+    "soak:noop": "npm run build && node dist/src/soak-runner.js",
+    "soak:report": "npm run build && node dist/src/soak-report.js"
+  },
+  "dependencies": {
+    "@watchtower-mcp/agent-reach-adapter": "0.1.0",
+    "@watchtower-mcp/core": "0.1.0",
+    "@watchtower-mcp/notifications": "0.1.0"
+  }
+}

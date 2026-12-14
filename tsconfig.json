@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/notifications" },
+    { "path": "./packages/adapters/agent-reach" },
+    { "path": "./packages/mcp-server" }
+  ]
+}

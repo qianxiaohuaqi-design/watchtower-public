@@ -1,0 +1,27 @@
+{
+  "name": "watchtower-mcp-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "packages/adapters/*"
+  ],
+  "scripts": {
+    "build": "tsc -b packages/core packages/notifications packages/adapters/agent-reach packages/mcp-server",
+    "dev": "node scripts/dev.js",
+    "test": "npm run build && node --test packages/core/dist/test/*.test.js packages/notifications/dist/test/*.test.js packages/adapters/agent-reach/dist/test/*.test.js packages/mcp-server/dist/test/*.test.js",
+    "service": "npm run service -w @watchtower-mcp/mcp-server",
+    "web": "npm run web -w @watchtower-mcp/mcp-server",
+    "backup": "npm run backup -w @watchtower-mcp/mcp-server",
+    "migrate:sqlite": "npm run migrate:sqlite -w @watchtower-mcp/mcp-server",
+    "worker": "npm run worker -w @watchtower-mcp/mcp-server",
+    "worker:once": "npm run worker:once -w @watchtower-mcp/mcp-server",
+    "soak:noop": "npm run soak:noop -w @watchtower-mcp/mcp-server",
+    "soak:report": "npm run soak:report -w @watchtower-mcp/mcp-server"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

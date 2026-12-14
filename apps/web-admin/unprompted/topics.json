@@ -1,0 +1,833 @@
+{
+  "general": {
+    "label": "General",
+    "labelZh": "通用生活",
+    "emoji": "✦",
+    "topics": [
+      {
+        "en": "Nostalgia",
+        "zh": "怀旧之情"
+      },
+      {
+        "en": "Comfort Zone",
+        "zh": "舒适区"
+      },
+      {
+        "en": "Muscle Memory",
+        "zh": "肌肉记忆"
+      },
+      {
+        "en": "Commute",
+        "zh": "日常通勤"
+      },
+      {
+        "en": "Spam Call",
+        "zh": "骚扰电话"
+      },
+      {
+        "en": "Voicemail",
+        "zh": "语音信箱"
+      },
+      {
+        "en": "Doorbell",
+        "zh": "门铃"
+      },
+      {
+        "en": "Hand-Me-Down",
+        "zh": "旧物传承"
+      },
+      {
+        "en": "Bookshelf",
+        "zh": "书架与藏书"
+      },
+      {
+        "en": "Junk Drawer",
+        "zh": "杂物抽屉"
+      },
+      {
+        "en": "Brainrot",
+        "zh": "大脑过载 (Brainrot)"
+      },
+      {
+        "en": "Mirrors",
+        "zh": "镜子与自我"
+      },
+      {
+        "en": "Waiting Room",
+        "zh": "等候室"
+      },
+      {
+        "en": "Autocorrect",
+        "zh": "输入法自动纠错"
+      },
+      {
+        "en": "Group Chat",
+        "zh": "群聊生态"
+      },
+      {
+        "en": "Leftovers",
+        "zh": "剩饭与余温"
+      },
+      {
+        "en": "Traffic Light",
+        "zh": "交通红绿灯"
+      }
+    ]
+  },
+  "deep-research": {
+    "label": "Deep Research",
+    "labelZh": "深度研习",
+    "emoji": "🔎",
+    "topics": [
+      {
+        "en": "The Ben Franklin effect",
+        "zh": "富兰克林效应"
+      },
+      {
+        "en": "The illusion of transparency",
+        "zh": "透明度错觉"
+      },
+      {
+        "en": "Affective forecasting (impact bias)",
+        "zh": "情感预测偏差"
+      },
+      {
+        "en": "The focusing illusion",
+        "zh": "聚焦错觉"
+      },
+      {
+        "en": "The end-of-history illusion",
+        "zh": "历史终结错觉"
+      },
+      {
+        "en": "Ironic process theory",
+        "zh": "讽刺过程理论（白熊效应）"
+      },
+      {
+        "en": "Affect labeling",
+        "zh": "情绪标签化"
+      },
+      {
+        "en": "Schelling points",
+        "zh": "谢林点（无声默契）"
+      },
+      {
+        "en": "Tit-for-tat (and why nice strategies win)",
+        "zh": "以牙还牙（善良策略为何胜出）"
+      },
+      {
+        "en": "The war of attrition",
+        "zh": "消耗战博弈"
+      },
+      {
+        "en": "Costly signaling",
+        "zh": "代价信号理论"
+      },
+      {
+        "en": "The volunteer's dilemma",
+        "zh": "志愿者困境"
+      },
+      {
+        "en": "The stag hunt",
+        "zh": "猎鹿博弈（协作困境）"
+      },
+      {
+        "en": "The ostrich effect",
+        "zh": "鸵鸟效应"
+      },
+      {
+        "en": "The house money effect",
+        "zh": "赌场资金效应"
+      },
+      {
+        "en": "The compromise effect",
+        "zh": "折中效应"
+      },
+      {
+        "en": "The denomination effect",
+        "zh": "面额效应"
+      },
+      {
+        "en": "The prosecutor's fallacy",
+        "zh": "检察官谬误"
+      },
+      {
+        "en": "Simpson's paradox",
+        "zh": "辛普森悖论"
+      },
+      {
+        "en": "Berkson's paradox",
+        "zh": "伯克森悖论"
+      },
+      {
+        "en": "The law of small numbers",
+        "zh": "小数定律"
+      },
+      {
+        "en": "The false positive paradox",
+        "zh": "假阳性悖论"
+      },
+      {
+        "en": "The Lindy effect",
+        "zh": "林迪效应"
+      }
+    ]
+  },
+  "personal-finance": {
+    "label": "Personal finance",
+    "labelZh": "个人财务",
+    "emoji": "💰",
+    "topics": [
+      {
+        "en": "Emergency fund",
+        "zh": "应急备用金"
+      },
+      {
+        "en": "Compound interest",
+        "zh": "复利效应"
+      },
+      {
+        "en": "Lifestyle creep",
+        "zh": "消费膨胀"
+      },
+      {
+        "en": "Sunk cost",
+        "zh": "沉没成本"
+      },
+      {
+        "en": "Opportunity cost",
+        "zh": "机会成本"
+      },
+      {
+        "en": "Net worth",
+        "zh": "个人净资产"
+      },
+      {
+        "en": "Cash flow",
+        "zh": "现金流管理"
+      },
+      {
+        "en": "High-interest debt",
+        "zh": "高息负债"
+      },
+      {
+        "en": "Rainy day",
+        "zh": "未雨绸缪"
+      },
+      {
+        "en": "Diversification",
+        "zh": "资产多元配置"
+      },
+      {
+        "en": "Dollar-cost averaging",
+        "zh": "定投策略 (DCA)"
+      },
+      {
+        "en": "Liquidity",
+        "zh": "资产流动性"
+      },
+      {
+        "en": "Burn rate",
+        "zh": "资金消耗率"
+      },
+      {
+        "en": "Safety net",
+        "zh": "财务安全网"
+      },
+      {
+        "en": "Credit score",
+        "zh": "信用评级"
+      },
+      {
+        "en": "Time value of money",
+        "zh": "货币时间价值"
+      },
+      {
+        "en": "Risk tolerance",
+        "zh": "风险承受度"
+      },
+      {
+        "en": "Idle cash",
+        "zh": "闲置资金管理"
+      },
+      {
+        "en": "Subscription trap",
+        "zh": "订阅制陷阱"
+      },
+      {
+        "en": "Financial runway",
+        "zh": "财务自由跑道"
+      },
+      {
+        "en": "Delayed gratification",
+        "zh": "延迟满足"
+      }
+    ]
+  },
+  "entrepreneurship": {
+    "label": "Entrepreneurship",
+    "labelZh": "商业创业",
+    "emoji": "🚀",
+    "topics": [
+      {
+        "en": "Skin in the game",
+        "zh": "切肤之痛 / 利益共担"
+      },
+      {
+        "en": "First customer",
+        "zh": "获取第一位客户"
+      },
+      {
+        "en": "Cash is oxygen",
+        "zh": "现金即氧气"
+      },
+      {
+        "en": "Founder mode",
+        "zh": "创始人模式"
+      },
+      {
+        "en": "Saying no",
+        "zh": "学会拒绝"
+      },
+      {
+        "en": "Distribution",
+        "zh": "分销与触达渠道"
+      },
+      {
+        "en": "Unit economics",
+        "zh": "单元经济模型"
+      },
+      {
+        "en": "Moat",
+        "zh": "商业护城河"
+      },
+      {
+        "en": "Bootstrapping",
+        "zh": "自力更生 / 冷启动"
+      },
+      {
+        "en": "Product-market fit",
+        "zh": "产品市场契合度 (PMF)"
+      },
+      {
+        "en": "Reputation capital",
+        "zh": "声誉资本"
+      },
+      {
+        "en": "Sweat equity",
+        "zh": "汗水资本 / 人力入股"
+      },
+      {
+        "en": "Hustle vs leverage",
+        "zh": "苦干与杠杆效应"
+      },
+      {
+        "en": "Solo founder",
+        "zh": "独行创始人"
+      },
+      {
+        "en": "Building in public",
+        "zh": "公开构建 (Building in Public)"
+      },
+      {
+        "en": "Fail fast",
+        "zh": "快速试错迭代"
+      },
+      {
+        "en": "Customer obsession",
+        "zh": "客户至上狂热"
+      },
+      {
+        "en": "Pivoting",
+        "zh": "战略转向 (Pivot)"
+      },
+      {
+        "en": "Trust as currency",
+        "zh": "信任即货币"
+      },
+      {
+        "en": "Overnight success myth",
+        "zh": "一夜成名背后的神话"
+      },
+      {
+        "en": "Side hustle ceiling",
+        "zh": "副业天花板"
+      },
+      {
+        "en": "Ship imperfect",
+        "zh": "先交付，再完美"
+      }
+    ]
+  },
+  "startups": {
+    "label": "Startups",
+    "labelZh": "初创科技",
+    "emoji": "🌱",
+    "topics": [
+      {
+        "en": "Minimum viable product",
+        "zh": "最小可行产品 (MVP)"
+      },
+      {
+        "en": "Runway",
+        "zh": "生存跑道"
+      },
+      {
+        "en": "Seed round",
+        "zh": "种子轮融资"
+      },
+      {
+        "en": "Growth hacking",
+        "zh": "增长黑客"
+      },
+      {
+        "en": "Churn",
+        "zh": "用户流失率 (Churn)"
+      },
+      {
+        "en": "Network effects",
+        "zh": "网络效应"
+      },
+      {
+        "en": "Burn rate",
+        "zh": "资金燃烧率"
+      },
+      {
+        "en": "Traction",
+        "zh": "市场牵引力"
+      },
+      {
+        "en": "Pivot",
+        "zh": "赛道调优转向"
+      },
+      {
+        "en": "Founder-market fit",
+        "zh": "创始人与赛道契合度"
+      },
+      {
+        "en": "Beachhead market",
+        "zh": "抢滩利基市场"
+      },
+      {
+        "en": "Viral loop",
+        "zh": "病毒式传播闭环"
+      },
+      {
+        "en": "Demo day",
+        "zh": "项目路演日"
+      },
+      {
+        "en": "Product debt",
+        "zh": "产品体验债"
+      },
+      {
+        "en": "Early adopters",
+        "zh": "早期种子用户"
+      },
+      {
+        "en": "Scaling prematurely",
+        "zh": "过早规模化陷阱"
+      },
+      {
+        "en": "Acqui-hire",
+        "zh": "人才并购 (Acqui-hire)"
+      },
+      {
+        "en": "Moonshot",
+        "zh": "登月级愿景"
+      },
+      {
+        "en": "Zero to one",
+        "zh": "从0到1的跨越"
+      }
+    ]
+  },
+  "tech-ai": {
+    "label": "Tech / AI",
+    "labelZh": "科技与AI",
+    "emoji": "🤖",
+    "topics": [
+      {
+        "en": "Black box",
+        "zh": "黑盒模型"
+      },
+      {
+        "en": "Training data",
+        "zh": "训练数据集"
+      },
+      {
+        "en": "Prompt engineering",
+        "zh": "提示词工程"
+      },
+      {
+        "en": "Hallucination",
+        "zh": "AI 幻觉"
+      },
+      {
+        "en": "Model drift",
+        "zh": "模型漂移"
+      },
+      {
+        "en": "Latency",
+        "zh": "延迟与即时响应"
+      },
+      {
+        "en": "API call",
+        "zh": "API 接口生态"
+      },
+      {
+        "en": "Open source",
+        "zh": "开源协作理念"
+      },
+      {
+        "en": "Fine-tuning",
+        "zh": "模型微调 (Fine-tuning)"
+      },
+      {
+        "en": "Context window",
+        "zh": "上下文窗口"
+      },
+      {
+        "en": "Automation bias",
+        "zh": "自动化偏见"
+      },
+      {
+        "en": "Data moat",
+        "zh": "数据护城河"
+      },
+      {
+        "en": "Edge case",
+        "zh": "边缘极端用例"
+      },
+      {
+        "en": "Tech debt",
+        "zh": "技术债务"
+      },
+      {
+        "en": "Single point of failure",
+        "zh": "单点故障 (SPOF)"
+      },
+      {
+        "en": "Cloud vs local",
+        "zh": "云端算力 vs 本地离线"
+      },
+      {
+        "en": "Inference cost",
+        "zh": "推理成本考量"
+      },
+      {
+        "en": "Synthetic data",
+        "zh": "合成数据应用"
+      },
+      {
+        "en": "Feedback loop",
+        "zh": "人类反馈闭环"
+      },
+      {
+        "en": "Zero-shot",
+        "zh": "零样本提示 (Zero-shot)"
+      },
+      {
+        "en": "Attention mechanism",
+        "zh": "注意力机制 (Attention)"
+      },
+      {
+        "en": "Agentic workflow",
+        "zh": "智能体工作流 (Agentic)"
+      }
+    ]
+  },
+  "nutrition": {
+    "label": "Nutrition",
+    "labelZh": "营养健康",
+    "emoji": "🥗",
+    "topics": [
+      {
+        "en": "Empty calories",
+        "zh": "空卡路里（无效热量）"
+      },
+      {
+        "en": "Protein",
+        "zh": "蛋白质摄入量"
+      },
+      {
+        "en": "Hydration",
+        "zh": "水合与规律饮水"
+      },
+      {
+        "en": "Meal prep",
+        "zh": "周度备餐 (Meal Prep)"
+      },
+      {
+        "en": "Craving vs hunger",
+        "zh": "食欲渴求 vs 身体饥饿"
+      },
+      {
+        "en": "Micronutrients",
+        "zh": "微量营养素"
+      },
+      {
+        "en": "Fiber",
+        "zh": "膳食纤维结构"
+      },
+      {
+        "en": "Blood sugar spike",
+        "zh": "血糖峰值与波动"
+      },
+      {
+        "en": "Mindful eating",
+        "zh": "正念慢饮食"
+      },
+      {
+        "en": "Whole foods",
+        "zh": "天然全食物"
+      },
+      {
+        "en": "Gut health",
+        "zh": "肠道菌群健康"
+      },
+      {
+        "en": "Cheat meals",
+        "zh": "放纵餐调节"
+      },
+      {
+        "en": "Emotional eating",
+        "zh": "情绪化进食"
+      },
+      {
+        "en": "Sustainable deficit",
+        "zh": "可持续热量缺口"
+      },
+      {
+        "en": "Breakfast ritual",
+        "zh": "晨间早餐仪式"
+      },
+      {
+        "en": "Late-night snack",
+        "zh": "深夜加餐与代谢"
+      },
+      {
+        "en": "Ultra-processed",
+        "zh": "超加工食品的诱惑"
+      },
+      {
+        "en": "Eating enough",
+        "zh": "摄入充足的基础营养"
+      },
+      {
+        "en": "Color on the plate",
+        "zh": "餐盘色彩多色彩学"
+      },
+      {
+        "en": "Social eating",
+        "zh": "社交场景下的聚餐"
+      },
+      {
+        "en": "Meal timing",
+        "zh": "进食节律时间表"
+      },
+      {
+        "en": "Supplements",
+        "zh": "膳食营养补剂"
+      },
+      {
+        "en": "Home cooking",
+        "zh": "自炊手作的温度"
+      },
+      {
+        "en": "Energy availability",
+        "zh": "能量可用性水平"
+      }
+    ]
+  },
+  "productivity": {
+    "label": "Productivity",
+    "labelZh": "高效生产力",
+    "emoji": "⚡",
+    "topics": [
+      {
+        "en": "Deep work",
+        "zh": "深度工作状态"
+      },
+      {
+        "en": "Context switching",
+        "zh": "上下文切换损耗"
+      },
+      {
+        "en": "Inbox zero",
+        "zh": "收件箱清零哲学"
+      },
+      {
+        "en": "Time boxing",
+        "zh": "时间盒规划法"
+      },
+      {
+        "en": "Parkinson's law",
+        "zh": "帕金森定律"
+      },
+      {
+        "en": "Two-minute rule",
+        "zh": "两分钟定律"
+      },
+      {
+        "en": "Batching",
+        "zh": "批处理执行"
+      },
+      {
+        "en": "Energy management",
+        "zh": "精力管理而非时间管理"
+      },
+      {
+        "en": "Done is better",
+        "zh": "完成胜于完美"
+      },
+      {
+        "en": "Open loops",
+        "zh": "心智未闭合循环 (Open Loops)"
+      },
+      {
+        "en": "Focus mode",
+        "zh": "沉浸专注模式"
+      },
+      {
+        "en": "Meeting tax",
+        "zh": "低效会议的认知税"
+      },
+      {
+        "en": "Single-tasking",
+        "zh": "单任务心流"
+      },
+      {
+        "en": "Morning pages",
+        "zh": "晨间随笔 (Morning Pages)"
+      },
+      {
+        "en": "Shutdown ritual",
+        "zh": "工作关机仪式"
+      },
+      {
+        "en": "Second brain",
+        "zh": "第二大脑构建"
+      },
+      {
+        "en": "Procrastination",
+        "zh": "战胜拖延的心理机制"
+      },
+      {
+        "en": "Friction removal",
+        "zh": "消除行动摩擦力"
+      },
+      {
+        "en": "Attention residue",
+        "zh": "注意力残留碎片"
+      },
+      {
+        "en": "Protected hours",
+        "zh": "防干扰保护时间段"
+      },
+      {
+        "en": "Output over hours",
+        "zh": "以产出论英雄"
+      },
+      {
+        "en": "Distraction diet",
+        "zh": "数字分心节制计划"
+      }
+    ]
+  },
+  "literature": {
+    "label": "Literature",
+    "labelZh": "文学经典",
+    "emoji": "📚",
+    "topics": [
+      {
+        "en": "1984",
+        "zh": "《一九八四》· 乔治·奥威尔"
+      },
+      {
+        "en": "Moby-Dick",
+        "zh": "《白鲸》· 赫尔曼·梅尔维尔"
+      },
+      {
+        "en": "Pride and Prejudice",
+        "zh": "《傲慢与偏见》· 简·奥斯汀"
+      },
+      {
+        "en": "One Hundred Years of Solitude",
+        "zh": "《百年孤独》· 马尔克斯"
+      },
+      {
+        "en": "The Great Gatsby",
+        "zh": "《了不起的盖茨比》· 菲茨杰拉德"
+      },
+      {
+        "en": "Crime and Punishment",
+        "zh": "《罪与罚》· 陀思妥耶夫斯基"
+      },
+      {
+        "en": "To Kill a Mockingbird",
+        "zh": "《杀死一只知更鸟》· 哈珀·李"
+      },
+      {
+        "en": "Brave New World",
+        "zh": "《美丽新世界》· 阿道司·赫胥黎"
+      },
+      {
+        "en": "The Odyssey",
+        "zh": "《奥德赛》· 荷马史诗"
+      },
+      {
+        "en": "Frankenstein",
+        "zh": "《科学怪人》· 玛丽·雪莱"
+      },
+      {
+        "en": "Don Quixote",
+        "zh": "《堂吉诃德》· 塞万提斯"
+      },
+      {
+        "en": "Beloved",
+        "zh": "《宠儿》· 托妮·莫里森"
+      },
+      {
+        "en": "The Catcher in the Rye",
+        "zh": "《麦田里的守望者》· 塞林格"
+      },
+      {
+        "en": "War and Peace",
+        "zh": "《战争与和平》· 托尔斯泰"
+      },
+      {
+        "en": "Slaughterhouse-Five",
+        "zh": "《第五号屠宰场》· 冯内古特"
+      },
+      {
+        "en": "Ernest Hemingway",
+        "zh": "欧内斯特·海明威"
+      },
+      {
+        "en": "Franz Kafka",
+        "zh": "弗兰茨·卡夫卡"
+      },
+      {
+        "en": "Fyodor Dostoevsky",
+        "zh": "陀思妥耶夫斯基"
+      },
+      {
+        "en": "Edgar Allan Poe",
+        "zh": "埃德加·爱伦·坡"
+      },
+      {
+        "en": "James Joyce",
+        "zh": "詹姆斯·乔伊斯"
+      },
+      {
+        "en": "Emily Dickinson",
+        "zh": "艾米莉·狄金森"
+      },
+      {
+        "en": "Mark Twain",
+        "zh": "马克·吐温"
+      }
+    ]
+  }
+}
